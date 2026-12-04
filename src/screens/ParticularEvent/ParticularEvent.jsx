@@ -5,13 +5,13 @@ import {
     Image,
     Pressable,
     ScrollView,
-    Linking,
-    StyleSheet,
 } from 'react-native';
 import { useNavigation, useRoute } from '@react-navigation/native';
 import { Ionicons } from '@expo/vector-icons';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import styles from './styles'; //estilos de su carpeta
+import EventInfoRow from '../../components/EventInfoRow/EventInfoRow';
+import EventActionButton from '../../components/EventActionButton/EventActionButton';
 import { API_BASE_URL } from '../../utils/api';
 import { abrirMapa } from '../../utils/maps'; //chequea validez del link de maps
 import { abrirContacto } from '../../utils/links'; //idem para contacto
@@ -40,37 +40,23 @@ const ParticularEvent = () => {
                 <View style={styles.content}>
                     <Text style={styles.title}>{evento.title}</Text>
 
-                    <View style={styles.infoRow}>
-                        <Ionicons name="location-outline" size={18} color="#ca780c" />
-                        <Text style={styles.infoText}>{evento.venue}, {evento.city}</Text>
-                    </View>
-
-                    <View style={styles.infoRow}>
-                        <Ionicons name="calendar-outline" size={18} color="#ca780c" />
-                        <Text style={styles.infoText}>{dateString}</Text>
-                    </View>
-
-                    <View style={styles.infoRow}>
-                        <Ionicons name="time-outline" size={18} color="#ca780c" />
-                        <Text style={styles.infoText}>
-                            {evento.openTime} - {evento.closeTime}
-                        </Text>
-                    </View>
-
-                    <View style={styles.infoRow}>
-                        <Ionicons name="pricetag-outline" size={18} color="#ca780c" />
-                        <Text style={styles.infoText}>{evento.category}</Text>
-                    </View>
-
-                    <Pressable style={styles.button} onPress={() => abrirContacto(evento.contact)}>
-                        <Ionicons name="logo-instagram" size={18} color="#fff" />
-                        <Text style={styles.buttonText}>Contacto</Text>
-                    </Pressable>
-
-                    <Pressable style={[styles.button, styles.buttonOutline]} onPress={() => abrirMapa(evento.mapUrl, evento.city)}>
-                        <Ionicons name="map-outline" size={18} color="#ca780c" />
-                        <Text style={[styles.buttonText, styles.buttonTextOutline]}>Ver ubicación</Text>
-                    </Pressable>
+                    {/* Modularizado el contenido de texto informativo */}
+                    <EventInfoRow icon="location-outline" text={`${evento.venue}, ${evento.city}`} />
+                    <EventInfoRow icon="calendar-outline" text={dateString} />
+                    <EventInfoRow icon="time-outline" text={`${evento.openTime} - ${evento.closeTime}`} />
+                    <EventInfoRow icon="pricetag-outline" text={evento.category} />
+                    {/* Modularizado el contenido de botones (instagram y maps*/}
+                    <EventActionButton
+                        icon="logo-instagram"
+                        label="Contacto"
+                        onPress={() => abrirContacto(evento.contact)}
+                    />
+                    <EventActionButton
+                        icon="map-outline"
+                        label="Ver ubicación"
+                        onPress={() => abrirMapa(evento.mapUrl, evento.city)}
+                        variant="outline"
+                    />
                 </View>
             </ScrollView>
         </SafeAreaView>

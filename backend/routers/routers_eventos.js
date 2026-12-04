@@ -1,45 +1,15 @@
 const express = require("express");
 const jwt = require('jsonwebtoken');
 const router = express.Router();
-const {obtenerEventosJson, obtenerEventoJson, crearEvento, cargarEventoParticular,cargarEventosPorCat} = require('../models/models_eventos.js');
+const {obtenerEventosJson, obtenerEventoJson, crearEvento, eliminarEvento, actualizarEvento} = require('../models/models_eventos.js');
 const upload = require('../middleware/upload.js');
 const { randomUUID } = require('crypto');
 const cookieParser = require('cookie-parser');
-
-const fs = require("fs");
-const path = require("path");
+const {auth} = require('../middleware/auth.js');
+const { JWT_SECRET, ADMIN_USER, ADMIN_PASS } = require('../config/auth.js');
 
 router.use(express.json());
 router.use(cookieParser());
-
-/*router.get("/", (req, res) => {
-    objJson = obtenerEventosJson();
-    //const data = objJson.eventos.map(obj => obj.img)
-    res.json(objJson);
-});*/
-
-router.get("/", async (req, res) => {
-    //es.sendFile(path.join(__dirname, '../../public/views', 'index.html'));
-    const eventos = obtenerEventosJson();
-    const html = await fs.promises.readFile(path.join(__dirname, '../../public/views', 'index.html'), 'utf8');
-    const { JSDOM } = require('jsdom');
-    const dom = new JSDOM(html);
-    const doc = dom.window.document;
-
-    const contenedorCachengue = doc.getElementById('eventos-cachengue');
-    const contenedorTecno = doc.getElementById('eventos-tecno');
-    const contenedorRkt = doc.getElementById('eventos-rkt');
-
-    cantEventosPorCat = 5;
-
-    cargarEventosPorCat(contenedorTecno, eventos.filter(evento => evento.categoria === 'tecno'), cantEventosPorCat);
-    cargarEventosPorCat(contenedorRkt, eventos.filter(evento => evento.categoria === 'rkt'),cantEventosPorCat);
-    cargarEventosPorCat(contenedorCachengue, eventos.filter(evento => evento.categoria === 'cachengue'), cantEventosPorCat);
-
-
-    
-    res.send(dom.serialize());
-});
 
 router.get("/eventos", async (req, res) => {
     let eventos = obtenerEventosJson();
@@ -123,63 +93,17 @@ router.post("/eventos", auth, upload.single('img'), async (req, res) => {
     }
 });
 
-
-router.get("/index.html", async (req, res) => {
-    //es.sendFile(path.join(__dirname, '../../public/views', 'index.html'));
-    const eventos = obtenerEventosJson();
-    const html = await fs.promises.readFile(path.join(__dirname, '../../public/views', 'index.html'), 'utf8');
-    const { JSDOM } = require('jsdom');
-    const dom = new JSDOM(html);
-    const doc = dom.window.document;
-
-    const contenedorCachengue = doc.getElementById('eventos-cachengue');
-    const contenedorTecno = doc.getElementById('eventos-tecno');
-    const contenedorRkt = doc.getElementById('eventos-rkt');
-
-    cantEventosPorCat = 5;
-
-    cargarEventosPorCat(contenedorTecno, eventos.filter(evento => evento.categoria === 'tecno'), cantEventosPorCat);
-    cargarEventosPorCat(contenedorRkt, eventos.filter(evento => evento.categoria === 'rkt'),cantEventosPorCat);
-    cargarEventosPorCat(contenedorCachengue, eventos.filter(evento => evento.categoria === 'cachengue'), cantEventosPorCat);
-
-
-    
-    res.send(dom.serialize());
+router.get("/eventos/:id", (req, res) => {
+    const evento = obtenerEventoJson(req.params.id);
+    if (!evento) {
+        return res.status(404).json({ error: "Evento no encontrado" });
+    }
+    res.json(evento);
 });
 
-router.get("/evento.html", (req, res) => {
-    res.sendFile(path.join(__dirname, '../../public/views', 'evento.html'));
-});
-
-router.get("/eventos/:id", async (req, res) => {
-    const id = Number(req.params.id);
-    const evento = obtenerEventoJson(id);
-
-    const html = await fs.promises.readFile(path.join(__dirname, '../../public/views', 'evento.html'), 'utf8');
-
-    const { JSDOM } = require('jsdom');
-    const dom = new JSDOM(html);
-    const doc = dom.window.document;
-
-    cargarEventoParticular(doc.getElementById('infoevento'), evento);
-
-    res.send(dom.serialize());
-
-});
-
-
-router.get("/login.html", (req, res) => {
-    res.sendFile(path.join(__dirname, '../../public/views', 'login.html'));
-});
-
-const JWT_SECRET = "clave_muy_secreta!!";  
-
-router.post("/login.html", (req, res) =>{
+router.post("/login", (req, res) =>{
     const{email, pass} = req.body;
-    console.log("Email: " + email);
-    console.log("Password: " + pass);
-
-    if(email != "jere" || pass != "1234"){
+    if(email != ADMIN_USER || pass != ADMIN_PASS){ // se trae desde config/auth.js
         return res.status(401).json({ error: "Credencial inválida" });
     }
     
@@ -187,44 +111,44 @@ router.post("/login.html", (req, res) =>{
         email,
         role: "admin"
     };
-
-    const token = jwt.sign(payload, JWT_SECRET, {
-        expiresIn: "1h"  // token validity
+    const token = jwt.sign(payload, JWT_SECRET, { //el JWT_SECRET se trae desde config/auth.js
+        expiresIn: "3h"  // tiempo de validez del token
     });
-
     res.cookie('token', token, {httpOnly: true});
-
     return res.json({ token });
 })
 
-router.get('/admin.html', auth, (req, res) => {
-    res.sendFile(path.join(__dirname, '../../public/views', 'admin.html'));
+router.put("/eventos/:id", auth, upload.single('img'), (req, res) => {
+    const eventoExistente = obtenerEventoJson(req.params.id);
+    if (!eventoExistente) {
+        return res.status(404).json({ error: "Evento no encontrado" });
+    }
+    const { title, venue, openTime, closeTime, contact, mapUrl, city, category, date } = req.body;
+    const camposRequeridos = { title, venue, openTime, closeTime, contact, mapUrl, city, category, date };
+    const faltantes = Object.entries(camposRequeridos)
+        .filter(([_, valor]) => !valor)
+        .map(([clave]) => clave);
+
+    if (faltantes.length > 0) {
+        return res.status(400).json({ error: `Faltan campos: ${faltantes.join(', ')}` });
+    }
+
+    const eventoActualizado = {
+        ...eventoExistente,
+        title, venue, openTime, closeTime, contact, mapUrl, city, category, date,
+        img: req.file ? req.file.filename : eventoExistente.img
+    };
+    actualizarEvento(eventoExistente.id, eventoActualizado);
+    res.json(eventoActualizado);
 });
 
-function auth(req, res, next) {
-    // 1. Intentamos leer el token del header Authorization (React Native)
-    //    Formato esperado: "Bearer eyJhbGciOiJIUzI1NiIs..."
-    const authHeader = req.headers.authorization;
-    let token = authHeader && authHeader.startsWith('Bearer ')
-        ? authHeader.split(' ')[1]
-        : null;
-
-    // 2. Si no vino por header, probamos con la cookie (versión web)
-    if (!token) {
-        token = req.cookies.token;
+router.delete("/eventos/:id", auth, (req, res) => {
+    const eventoExistente = obtenerEventoJson(req.params.id);
+    if (!eventoExistente) {
+        return res.status(404).json({ error: "Evento no encontrado" });
     }
-
-    if (!token) {
-        return res.status(401).json({ error: "Acceso denegado" });
-    }
-
-    try {
-        const decoded = jwt.verify(token, JWT_SECRET);
-        req.user = decoded;
-        next();
-    } catch (err) {
-        return res.status(403).json({ error: "Token invalido o expirado" });
-    }
-}
+    eliminarEvento(req.params.id);
+    res.status(204).send();
+});
 
 module.exports = router;

@@ -1,11 +1,9 @@
 import React, { useState, useMemo } from 'react';
 import { FlatList, ActivityIndicator, Image, Dimensions } from 'react-native';
-import { Header } from '@rneui/themed';
-import { SafeAreaView } from 'react-native-safe-area-context';
 import styles from './styles'; //estilos de su carpeta
 import { useEvents } from '../../context/EventsContext';
-
-import EventRow from '../../components/Event/EventRow';
+import EventRow from '../../components/EventRow/EventRow';
+import ScreenLayout from '../../components/ScreenLayout/ScreenLayout';
 
 const { width } = Dimensions.get('window');
 
@@ -50,19 +48,7 @@ const Home = () => {
     );
 
     return (
-        <SafeAreaView style={{ flex: 1, paddingTop: 0, backgroundColor: '#111' }} edges={['left', 'right']}>
-            <Header
-                statusBarProps={{ barStyle: 'light-content' }}
-                placement="center"
-                // leftComponent={{icon: 'menu', color: '#000'}}
-                centerComponent={{ text: '+joditas', style: { color: '#888', fontSize: 18, fontWeight: 'bold' } }}
-                // rightComponent={{icon: 'search', color: '#000'}}
-                containerStyle={{
-                    backgroundColor: '#111',
-                    borderBottomWidth: 0,
-                }}
-            />
-
+        <ScreenLayout>
             {loading ? (
                 <ActivityIndicator style={styles.loader} color="#ca780c" size="large" />
             ) : (
@@ -73,7 +59,6 @@ const Home = () => {
                     ListHeaderComponent={renderHeader}
                     contentContainerStyle={{ paddingBottom: 50 }}
 
-                    // Pull-to-refresh (opcional: si no lo querés, borrá estas dos props y onRefresh)
                     refreshing={refreshing}
                     onRefresh={onRefresh}
 
@@ -83,7 +68,7 @@ const Home = () => {
                     removeClippedSubviews={true}
                 />
             )}
-        </SafeAreaView>
+        </ScreenLayout>
     );
 };
 

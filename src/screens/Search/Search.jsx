@@ -1,12 +1,11 @@
 import React, { useEffect, useState, useMemo } from 'react';
 import { View, Text, TextInput, FlatList, Image, Pressable, ActivityIndicator } from 'react-native';
-import { Header } from '@rneui/themed';
-import { SafeAreaView } from 'react-native-safe-area-context';
 import { useNavigation } from '@react-navigation/native';
 import styles from './styles';
 import { normalizeCategory } from '../../utils/normalizeCategory';
 import { API_BASE_URL } from '../../utils/api';
 import { formatEventDate } from '../../utils/formatEventDate';
+import ScreenLayout from '../../components/ScreenLayout/ScreenLayout';
 
 const Search= () => {
     const navigation = useNavigation();
@@ -65,14 +64,7 @@ const Search= () => {
         );
     };
     return (
-        <SafeAreaView style={{ flex: 1, paddingTop: 0, backgroundColor: '#111' }} edges={['left', 'right']}>
-            <Header
-                statusBarProps={{ barStyle: 'light-content' }}
-                placement="center"
-                centerComponent={{ text: '+joditas', style: { color: '#888', fontSize: 18, fontWeight: 'bold' } }}
-                containerStyle={{ backgroundColor: '#111', borderBottomWidth: 0 }}
-            />
-
+        <ScreenLayout>
             <TextInput
                 style={styles.input}
                 placeholder="Buscar evento, lugar o ciudad..."
@@ -95,7 +87,7 @@ const Search= () => {
                     }
                 />
             )}
-        </SafeAreaView>
+        </ScreenLayout>
     );
 };
 export default Search;

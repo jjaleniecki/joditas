@@ -35,40 +35,6 @@ const styles = StyleSheet.create({
         fontWeight: 'bold',
         marginBottom: 16,
     },
-    infoRow: {
-        flexDirection: 'row',
-        alignItems: 'center',
-        gap: 10,
-        marginBottom: 12,
-    },
-    infoText: {
-        color: '#ccc',
-        fontSize: 15,
-        flex: 1,
-    },
-    button: {
-        flexDirection: 'row',
-        alignItems: 'center',
-        justifyContent: 'center',
-        gap: 8,
-        backgroundColor: '#ca780c',
-        borderRadius: 8,
-        paddingVertical: 14,
-        marginTop: 16,
-    },
-    buttonOutline: {
-        backgroundColor: 'transparent',
-        borderWidth: 1,
-        borderColor: '#ca780c',
-    },
-    buttonText: {
-        color: '#fff',
-        fontSize: 15,
-        fontWeight: '600',
-    },
-    buttonTextOutline: {
-        color: '#ca780c',
-    },
 });
 
 export default styles;

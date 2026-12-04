@@ -1,8 +1,8 @@
 import React, { memo, useCallback, useEffect, useRef, useState } from 'react';
-import { View, Text, FlatList, StyleSheet, ActivityIndicator, Pressable } from 'react-native';
-import EventCard, { CARD_WIDTH } from './EventCard';
+import { View, Text, FlatList, ActivityIndicator, Pressable } from 'react-native';
+import EventCard, { CARD_WIDTH } from '../EventCard/EventCard';
 import { API_BASE_URL } from '../../utils/api';
-import styles from './styles'; //estilos de su carpeta
+import styles from './styles';
 
 const EventRow = ({ category }) => {
     const eventCount = category.events.length;
@@ -34,7 +34,7 @@ const EventRow = ({ category }) => {
             if (requestId.current !== currentRequestId) return;
 
             setEvents((previous) => {
-                const combined = [...page, ...previous];
+                const combined = [...previous, ...page];
                 const uniqueEvents = [...new Map(combined.map((event) => [event.id, event])).values()];
                 return uniqueEvents.sort((a, b) => String(a.date || '').localeCompare(String(b.date || '')));
             });

@@ -1,10 +1,9 @@
 import { useState, useMemo } from 'react';
 import { View, Text, FlatList, ActivityIndicator } from 'react-native';
-import { Header } from '@rneui/themed';
-import { SafeAreaView } from 'react-native-safe-area-context';
 import { Calendar as RNCalendar } from 'react-native-calendars';
 import { useEvents } from '../../context/EventsContext';
-import EventCard from '../../components/Event/EventCard';
+import EventCard from '../../components/EventCard/EventCard';
+import ScreenLayout from '../../components/ScreenLayout/ScreenLayout';
 
 const Calendar = () => {
     // Los eventos vienen del context (un solo fetch compartido con Home)
@@ -35,17 +34,7 @@ const Calendar = () => {
     }, [eventos, selectedDate]);
 
     return (
-        <SafeAreaView style={{ flex: 1, paddingTop: 0, backgroundColor: '#111' }} edges={['left', 'right']}>
-            <Header
-                statusBarProps={{ barStyle: 'light-content' }}
-                placement="center"
-                centerComponent={{ text: '+joditas', style: { color: '#888', fontSize: 18, fontWeight: 'bold' } }}
-                containerStyle={{
-                    backgroundColor: '#111',
-                    borderBottomWidth: 0,
-                }}
-            />
-
+        <ScreenLayout>
             {loading ? (
                 <ActivityIndicator style={{ marginTop: 40 }} color="#ca780c" size="large" />
             ) : (
@@ -85,7 +74,7 @@ const Calendar = () => {
                     )}
                 </>
             )}
-        </SafeAreaView>
+        </ScreenLayout>
     );
 };
 
