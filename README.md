@@ -3,12 +3,12 @@
 ```
 1. Clonar el repositorio
 2. cd joditas
-2. npm install --legacy-peer-deps //instala dependencias
-3. cp backend/.env.example backend/.env 
-4. completar .env con los datos
-5. npx nodemon backend/server.js //levanta el backend (correr en una terminal)
-6. npm start //inicia expo version 58 (correr en una terminal distinta)
-7. escanear el qr y disfrutar
+3. npm install --legacy-peer-deps //instala dependencias
+4. cp backend/.env.example backend/.env 
+5. completar .env con los datos
+6. npx nodemon backend/server.js //levanta el backend (correr en una terminal)
+7. npm start //inicia expo version 58 (correr en una terminal distinta)
+8. escanear el qr y disfrutar
 ```
 ## Casos de uso:
 
