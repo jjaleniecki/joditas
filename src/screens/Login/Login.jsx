@@ -6,25 +6,13 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { useAuth } from '../../context/AuthContext';
 import LoginForm from './LoginForm';
 import CreateEventForm from './CreateEventForm';
+import ScreenLayout from '../../components/ScreenLayout/ScreenLayout';
 
 const Login = () => {
     const { isLoggedIn, isLoading } = useAuth();
 
     return (
-        <SafeAreaView style={{ flex: 1, paddingTop: 0, backgroundColor: '#111' }} edges={['left', 'right']}>
-            <Header
-                statusBarProps={{ barStyle: 'light-content' }}
-                placement="center"
-                centerComponent={{
-                    text: '+joditas',
-                    style: { color: '#888', fontSize: 18, fontWeight: 'bold' },
-                }}
-                containerStyle={{
-                    backgroundColor: '#111',
-                    borderBottomWidth: 0,
-                }}
-            />
-
+        <ScreenLayout>
             {isLoading ? (
                 // Mientras chequea AsyncStorage al arrancar la app
                 <View style={{ flex: 1, justifyContent: 'center' }}>
@@ -35,7 +23,7 @@ const Login = () => {
             ) : (
                 <LoginForm />
             )}
-        </SafeAreaView>
+        </ScreenLayout>
     );
 };
 

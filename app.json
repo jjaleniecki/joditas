@@ -4,14 +4,14 @@
     "slug": "joditas",
     "version": "1.0.0",
     "orientation": "portrait",
-    "icon": "./src/assets/images/logo.png",
+    "icon": "./backend/assets/images/logo.png",
     "userInterfaceStyle": "light",
     "ios": {
       "supportsTablet": true
     },
     "android": {
       "adaptiveIcon": {
-        "foregroundImage": "./src/assets/images/logo2.png",
+        "foregroundImage": "./backend/assets/images/logo2.png",
         "backgroundColor": "#ffffff"
       }
     },

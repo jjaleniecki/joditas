@@ -5,7 +5,7 @@ const app = express();
 
 const port = 4001;
 
-app.use('/images', express.static(path.join(__dirname, '../src/assets/images'))); //rn
+app.use('/images', express.static(path.join(__dirname, '../backend/assets/images'))); //rn
 
 app.use("/", routersEventos);
 

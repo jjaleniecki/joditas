@@ -4,7 +4,7 @@ const { randomUUID } = require('crypto');
 
 const storage = multer.diskStorage({
     destination: (req, file, cb) => {
-        cb(null, path.join(__dirname, '../../src/assets/images'));
+        cb(null, path.join(__dirname, '../../backend/assets/images'));
     },
     filename: (req, file, cb) => {
         // Nombre único para evitar colisiones entre uploads
