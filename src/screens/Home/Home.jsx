@@ -41,7 +41,7 @@ const Home = () => {
 
     const renderHeader = () => (
         <Image
-            source={require('../../assets/images/ppal.jpg')}
+            source={require('../../../backend/assets/images/ppal.jpg')}
             style={{ width: width, height: 260, marginBottom: 20 }}
             resizeMode="cover"
         />

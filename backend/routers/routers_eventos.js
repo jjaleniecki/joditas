@@ -4,12 +4,8 @@ const router = express.Router();
 const {obtenerEventosJson, obtenerEventoJson, crearEvento, eliminarEvento, actualizarEvento} = require('../models/models_eventos.js');
 const upload = require('../middleware/upload.js');
 const { randomUUID } = require('crypto');
-const cookieParser = require('cookie-parser');
 const {auth} = require('../middleware/auth.js');
 const { JWT_SECRET, ADMIN_USER, ADMIN_PASS } = require('../config/auth.js');
-
-router.use(express.json());
-router.use(cookieParser());
 
 router.get("/eventos", async (req, res) => {
     let eventos = obtenerEventosJson();
