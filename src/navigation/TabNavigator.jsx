@@ -1,5 +1,6 @@
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { Ionicons } from '@expo/vector-icons';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import Home from '../screens/Home/Home';
 import Calendar from '../screens/Calendar/Calendar';
@@ -9,6 +10,8 @@ import Login from '../screens/Login/Login';
 const Tab = createBottomTabNavigator();
 
 export default function TabNavigator() {
+    const insets = useSafeAreaInsets();
+
     return (
         <Tab.Navigator screenOptions={{ 
                 headerShown: false,
@@ -17,7 +20,7 @@ export default function TabNavigator() {
                 tabBarStyle: {
                     backgroundColor: '#111',
                     borderTopWidth: 0,
-                    height: 75,
+                    height: 75 + insets.bottom,
                     paddingTop: 8,
                 },
             }}>

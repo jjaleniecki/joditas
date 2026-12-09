@@ -27,7 +27,7 @@ const ParticularEvent = () => {
     const dateString = formatEventDate(evento.date);
 
     return (
-        <SafeAreaView style={styles.container} edges={['top']}>
+        <SafeAreaView style={styles.container} edges={['top', 'bottom']}>
             <ScrollView contentContainerStyle={styles.scrollContent}>
                 <View style={styles.imageWrapper}>
                     <Image source={{ uri: imageUrl }} style={styles.image} resizeMode="cover" />
